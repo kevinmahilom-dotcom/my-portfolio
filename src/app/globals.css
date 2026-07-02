@@ -1,0 +1,162 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Color Palette */
+  --color-cosmic: #0a0a12;
+  --color-neural: #12121f;
+  --color-quantum: #1a1a2e;
+  --color-ai-blue: #4f8cf7;
+  --color-ai-purple: #8b5cf6;
+  --color-ai-pink: #ec4899;
+  --color-ai-cyan: #06b6d4;
+  --color-ai-emerald: #10b981;
+  --color-ai-amber: #f59e0b;
+  
+  /* Glass Colors */
+  --glass-bg: rgba(255, 255, 255, 0.02);
+  --glass-border: rgba(255, 255, 255, 0.05);
+  --glass-hover: rgba(255, 255, 255, 0.08);
+  
+  /* Animations */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-glow: pulseGlow 3s ease-in-out infinite;
+  --animate-float-3d: float3d 8s ease-in-out infinite;
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(2deg); }
+  }
+  
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.1); }
+  }
+  
+  @keyframes float3d {
+    0%, 100% { transform: translateY(0px) rotateX(0deg) rotateY(0deg); }
+    25% { transform: translateY(-15px) rotateX(3deg) rotateY(5deg); }
+    75% { transform: translateY(10px) rotateX(-2deg) rotateY(-3deg); }
+  }
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background: #0a0a12;
+    color: #e4e4e7;
+    overflow-x: hidden;
+    font-family: 'Inter', sans-serif;
+    position: relative;
+    font-feature-settings: "ss01", "ss02", "cv01", "cv02", "calt";
+  }
+
+  /* Developer Background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background: 
+      radial-gradient(ellipse at 20% 50%, rgba(79, 140, 247, 0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 50%, rgba(139, 92, 246, 0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 50% 100%, rgba(6, 182, 212, 0.05) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 0%, rgba(236, 72, 153, 0.03) 0%, transparent 50%),
+      #0a0a12;
+    pointer-events: none;
+  }
+
+  /* Code Grid Overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image: 
+      linear-gradient(rgba(79, 140, 247, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79, 140, 247, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom scrollbar with developer theme */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0a12;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #4f8cf7, #8b5cf6);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #818cf8, #a78bfa);
+  }
+}
+
+@layer components {
+  /* Glass Parallax Card */
+  .glass-parallax {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 
+      0 25px 50px -12px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .glass-parallax:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.1);
+    transform: scale(1.02);
+    box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Gradient Text */
+  .gradient-2026 {
+    background: linear-gradient(135deg, 
+      #4f8cf7 0%, 
+      #8b5cf6 20%, 
+      #ec4899 40%, 
+      #06b6d4 60%, 
+      #10b981 80%, 
+      #4f8cf7 100%
+    );
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradient 8s ease infinite;
+  }
+
+  /* 3D Perspective */
+  .perspective-3d {
+    perspective: 1000px;
+    transform-style: preserve-3d;
+  }
+}
+
+@layer utilities {
+  .text-fluid-hero {
+    font-size: clamp(2.5rem, 8vw, 7rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  .text-fluid-section {
+    font-size: clamp(2rem, 5vw, 4.5rem);
+    line-height: 1.1;
+  }
+}
+
