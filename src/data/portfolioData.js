@@ -143,7 +143,7 @@ export const experience = [
         id: 2,
         company: 'Integrated Data Services Phil. Inc.',
         role: 'Full Stack Developer',
-        period: '20156 - 2022',
+        period: '2015 - 2022',
         description: 'Developed and maintained mission-critical web applications with real-time data processing and high-security standards.',
         achievements: [
             'Plan and Developed a newly and reliable system /software for our client',
